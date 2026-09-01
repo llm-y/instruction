@@ -288,6 +288,13 @@ bagian yang ditandai `{...}`.
 5. **Font terbaca saat tercetak:** ukuran teks dalam gambar ±8pt atau lebih pada
    ukuran cetak final (satu kolom ≈ 3,5 in / 8,9 cm; dua kolom ≈ 7 in). Satu
    keluarga font konsisten di semua gambar, idealnya serasi dengan font naskah.
+   **Buat gambar pada ukuran tampilnya, jangan diperbesar lalu dikecilkan.**
+   Bila gambar dipasang dengan lebar dipaksa (mis. `width=\linewidth`), gambar
+   yang dibuat lebih lebar akan **diperkecil** — memperbesar kanvas justru
+   MENGECILKAN teks di halaman. Kasus nyata: kanvas 7 in dipasang di kolom
+   3,5 in → skala 0,5 → label 8 pt jadi 4 pt, lebih kecil dari caption di
+   sebelahnya. Cek dengan menghitung: `ukuran tampil ÷ ukuran kanvas` harus
+   ≈ 1, lalu `ukuran font × skala` ≥ 8 pt.
 6. **Konsistensi antar-gambar:** palet warna, gaya garis, marker, urutan
    legend, dan penamaan metode sama di seluruh naskah (metode yang sama =
    warna yang sama di semua gambar).
@@ -409,7 +416,8 @@ ikuti overlay-nya (mis. `buku/template-bukupedia.md` T0).
 - [ ] Tidak ada em-dash; tidak ada pembuka klausa formulaik berlebih.
 - [ ] (Naskah Indonesia) Istilah konsisten & wajar, tanpa terjemahan harfiah
       kaku; ejaan sesuai KBBI/PUEBI.
-- [ ] Semua figure dari skrip + data nyata; vektor/≥300 dpi; font terbaca;
+- [ ] Semua figure dari skrip + data nyata; vektor/≥300 dpi; font terbaca
+      pada skala tampil (kanvas dibuat seukuran tampilnya, bukan diperkecil);
       warna colorblind-safe; label+satuan lengkap; caption self-contained.
 - [ ] Tabel bergaya booktabs (tanpa garis vertikal); desimal konsisten dan
       sesuai presisi; penanda hasil terbaik terdefinisi di caption.
