@@ -3,6 +3,9 @@
 Overlay untuk artikel jurnal / conference paper. **Pakai bersama
 [`README.md`](README.md) (core)** — aturan integritas, de-AI, istilah, dan
 figure ada di sana; file ini hanya menambah yang spesifik jurnal.
+Ketentuan dan gaya **satu jurnal sasaran** (batas abstrak, struktur,
+profil gaya terukur dari paper pembanding) ada di skill `journal-<nama>`
+(mis. `journal-cbm`); jurnal yang belum punya skill: skill `journal-style`.
 
 ---
 
@@ -84,6 +87,10 @@ figure ada di sana; file ini hanya menambah yang spesifik jurnal.
    → buang dari klaim (selaras tangga kompleksitas, core Bagian 3).
 6. **Laporkan biaya:** waktu latih/inferensi, parameter, memori — reviewer
    jurnal bereputasi menanyakan trade-off akurasi vs biaya.
+
+Desain dan analisis perbandingan berpasangan (lama vs baru pada unit yang
+sama, pra-registrasi, McNemar/sign-flip, Holm, pelaporan hasil null):
+skill `paired-experiments` (skrip `paired.py`).
 
 ## J4. Etika publikasi & kepatuhan jurnal target (WAJIB sebelum submit)
 

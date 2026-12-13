@@ -15,15 +15,17 @@ Bila pengguna hanya memberi tautan root ini tanpa memilih task — mis. *"sesuai
 3. **Periksa kelengkapan bahan** untuk task itu (dokumen awal, data, kode program, eksperimen, hasil/result). Bila ada yang diperlukan tetapi belum ada, **laporkan ke pengguna dan JANGAN mengarang** bagian yang tak didukung bahan (lihat `manuscript/README.md` Bagian 2).
 4. **Bila ambigu, cocok >1, atau tak ada yang pas — TANYA pengguna.** Jangan menebak diam-diam, dan jangan menerapkan aturan yang tidak relevan dengan dokumennya.
 
-| Ciri dokumen / pekerjaan pengguna | Ambil (core + overlay) |
-|---|---|
-| Artikel/naskah untuk **jurnal atau konferensi** (mis. `.tex`/`.docx` berstruktur IMRaD, ada abstrak & hasil) | `manuscript/README.md` + `manuscript/journal.md` |
-| **Proposal** penelitian / disertasi / tesis (bab 1–3, rencana, belum ada hasil) | `manuscript/README.md` + `manuscript/proposal.md` |
-| **Laporan** penelitian / akhir hibah / laporan teknis | `manuscript/README.md` + `manuscript/laporan.md` |
-| **Capstone project** mahasiswa vokasi (proyek terapan integratif, ada mitra/requirement/uji terima, sering tim) | `manuscript/README.md` + `manuscript/capstone.md` |
-| Naskah **buku ber-ISBN** (bab-bab buku, buku ajar, monograf, novel, antologi) | `buku/README.md` (+ `manuscript/README.md` bila ilmiah, + overlay template penerbit bila ada) |
-| **Naskah yang SUDAH direview** dan sedang direvisi (ada komentar reviewer, surat tanggapan, batas halaman, menuju camera-ready) | `revisi/README.md` + `manuscript/README.md` + overlay jenis naskahnya |
-| **Kode aplikasi/agen berbasis LLM** (pipeline screening, ekstraksi, review, sintesis) | `agentic/README.md` (+ `agentic/slr.md` bila pipeline SLR) |
+| Ciri dokumen / pekerjaan pengguna | Ambil (core + overlay) | Skill terkait (opsional) |
+|---|---|---|
+| Artikel/naskah untuk **jurnal atau konferensi** (mis. `.tex`/`.docx` berstruktur IMRaD, ada abstrak & hasil) | `manuscript/README.md` + `manuscript/journal.md` | `scientific-references`, `scientific-figures`, `journal-<nama>`/`journal-style`, `latex-tectonic` |
+| **Proposal** penelitian / disertasi / tesis (bab 1–3, rencana, belum ada hasil) | `manuscript/README.md` + `manuscript/proposal.md` | `scientific-references`, `scientific-figures`, `latex-tectonic` |
+| **Laporan** penelitian / akhir hibah / laporan teknis | `manuscript/README.md` + `manuscript/laporan.md` | `scientific-references`, `scientific-figures`, `paired-experiments` |
+| **Capstone project** mahasiswa vokasi (proyek terapan integratif, ada mitra/requirement/uji terima, sering tim) | `manuscript/README.md` + `manuscript/capstone.md` | `scientific-figures`, `install-git`, `python-uv` |
+| Naskah **buku ber-ISBN** (bab-bab buku, buku ajar, monograf, novel, antologi) | `buku/README.md` (+ `manuscript/README.md` bila ilmiah, + overlay template penerbit bila ada) | `latex-tectonic`, `scientific-figures` |
+| **Naskah yang SUDAH direview** dan sedang direvisi (ada komentar reviewer, surat tanggapan, batas halaman, menuju camera-ready) | `revisi/README.md` + `manuscript/README.md` + overlay jenis naskahnya | `scientific-references`, `scientific-pdf` |
+| **Kode aplikasi/agen berbasis LLM** (pipeline screening, ekstraksi, review, sintesis) | `agentic/README.md` (+ `agentic/slr.md` bila pipeline SLR) | `paired-experiments`, `scientific-pdf`, `python-uv` |
+
+Kolom **skill** merujuk [Agent Skills llm-y](https://ll.my.id/skill/): prosedur rinci (cara pasang alat, format, langkah panjang) yang dibaca AI hanya saat dibutuhkan, di `https://ll.my.id/skill/skills/<nama>/SKILL.md`. Instruction memuat aturan yang selalu berlaku; skill memuat caranya. Daftar ringkas untuk agent: [`llms.txt`](llms.txt).
 
 Detail tiap task ada di tabel **Daftar Instruction** berikut.
 
@@ -76,6 +78,9 @@ Pola URL mentah: `https://raw.githubusercontent.com/llm-y/instruction/main/{fold
 | Kiro (AWS) | *steering files*: `.kiro/steering/*.md` (project) atau `~/.kiro/steering/` (global); `AGENTS.md` juga dibaca otomatis |
 | Google Antigravity (`agy` CLI) | `AGENTS.md` + `GEMINI.md` (root workspace); *rules* di `.agents/rules/*.md` (project) atau `~/.gemini/GEMINI.md` (global) |
 | Windsurf | `.windsurfrules` |
+| llmy (`ll.my.id`) | `AGENTS.md` (atau `CLAUDE.md` bila tidak ada) di akar git sampai folder kerja, ditambah `~/.config/llmy/AGENTS.md`; dibaca maks. 8.000 byte |
+
+Nama berkas bisa berubah antarversi alat; bila instruction tidak terbaca, cek dokumentasi alat Anda.
 
 Karena konsepnya sama untuk semua AI, dalam repo ini kita menyebutnya secara umum sebagai ***instruction*** saja.
 

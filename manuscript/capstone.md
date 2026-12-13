@@ -38,7 +38,7 @@ hanya menambah yang spesifik capstone.
    bukti: langkah reproduksi, log/pesan error, dan commit/PR yang memperbaiki.
 2. **Penguasaan perkakas ditunjukkan dengan BUKTI, bukan klaim:**
    - **SCM (Git/GitHub):** riwayat commit bermakna, pemakaian branch/PR, issue
-     tracking — tautkan repo (bukan path lokal; core Bagian 4 poin 7).
+     tracking — tautkan repo (bukan path lokal; core Bagian 4 poin 5).
    - **Workflow & kolaborasi:** alur branch → PR → review → merge terlihat.
    - **CI/CD:** pipeline otomatis (build/test/deploy) dengan konfigurasi &
      bukti jalannya (badge/log).

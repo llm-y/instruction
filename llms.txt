@@ -1,0 +1,27 @@
+# llm-y instruction
+
+> File instruction (aturan yang selalu disertakan ke AI: CLAUDE.md, AGENTS.md, GEMINI.md, dst.) per jenis pekerjaan, berbahasa
+> Indonesia. Pakai satu core + paling banyak satu overlay. Prosedur rinci (cara pasang alat, format, langkah panjang) ada di
+> Agent Skills: https://ll.my.id/skill/llms.txt
+
+Cara memilih: periksa dokumen/folder pengguna, pilih satu baris di bawah, ambil berkas mentahnya
+(https://raw.githubusercontent.com/llm-y/instruction/main/<path>), cek kelengkapan bahan (jangan mengarang yang tidak ada), dan tanya
+pengguna bila ambigu.
+
+## Instruction
+
+- [manuscript/README.md](https://raw.githubusercontent.com/llm-y/instruction/main/manuscript/README.md): core integritas penulisan ilmiah (sitasi terverifikasi, klaim sesuai bukti, de-AI, istilah Indonesia, gambar, LaTeX dengan Tectonic). Gabungkan dengan satu overlay di bawah.
+- [manuscript/journal.md](https://raw.githubusercontent.com/llm-y/instruction/main/manuscript/journal.md): overlay artikel jurnal/konferensi bereputasi.
+- [manuscript/proposal.md](https://raw.githubusercontent.com/llm-y/instruction/main/manuscript/proposal.md): overlay proposal penelitian, tesis, disertasi.
+- [manuscript/laporan.md](https://raw.githubusercontent.com/llm-y/instruction/main/manuscript/laporan.md): overlay laporan penelitian/teknis.
+- [manuscript/capstone.md](https://raw.githubusercontent.com/llm-y/instruction/main/manuscript/capstone.md): overlay laporan capstone vokasi.
+- [buku/README.md](https://raw.githubusercontent.com/llm-y/instruction/main/buku/README.md): core buku ber-ISBN (kelayakan, struktur, narasi, audit siap produksi); naskah ilmiah juga memakai manuscript/README.md.
+- [buku/template-bukupedia.md](https://raw.githubusercontent.com/llm-y/instruction/main/buku/template-bukupedia.md): overlay template LaTeX penerbit Bukupedia.
+- [revisi/README.md](https://raw.githubusercontent.com/llm-y/instruction/main/revisi/README.md): fase revisi sampai camera-ready (komentar reviewer, surat tanggapan, batas halaman); gabungkan dengan manuscript core + overlay jenis naskah.
+- [agentic/README.md](https://raw.githubusercontent.com/llm-y/instruction/main/agentic/README.md): core sistem AI agentic (HITL, xAI, galat yang bisa direproduksi, pipeline stabil, verifikasi deploy).
+- [agentic/slr.md](https://raw.githubusercontent.com/llm-y/instruction/main/agentic/slr.md): overlay pipeline systematic literature review (PRISMA).
+
+## Optional
+
+- [README](https://raw.githubusercontent.com/llm-y/instruction/main/README.md): tabel rute lengkap, cara memakai tanpa Git, nama file instruction per alat AI
+- [Agent Skills llm-y](https://ll.my.id/skill/llms.txt): prosedur rinci yang dirujuk instruction

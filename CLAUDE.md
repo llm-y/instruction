@@ -37,7 +37,7 @@ halaman indeks direktori itu (dibuka seperti `index.html`), jadi jaga agar
 5. **Sumber saripati dicatat** di footer file (dari CLAUDE.md repo mana
    aturan didistilasi), tanpa menyalin detail spesifik project sumber.
 6. **Link antar-file pakai path relatif ke `.md`, bukan `.html` atau URL
-   absolut.** Repo dibaca di dua tempat — GitHub (tampilan repo) DAN GitHub
+   absolut** (kecuali rujukan ke repo lain, mis. skill di `ll.my.id/skill`). Repo dibaca di dua tempat — GitHub (tampilan repo) DAN GitHub
    Pages (`ll.my.id/instruction`). GitHub Pages (Jekyll: `jekyll-relative-links`
    + `jekyll-readme-index`) otomatis me-rewrite link relatif `.md`: mis.
    `manuscript/README.md` → `/instruction/manuscript/`, `journal.md` →
@@ -64,12 +64,16 @@ halaman indeks direktori itu (dibuka seperti `index.html`), jadi jaga agar
   `README.md` root.
 - Perubahan aturan → cek konsistensi silang: core ↔ overlay ↔ checklist
   (aturan baru idealnya muncul juga sebagai butir checklist).
-- Instruction ini di-inject ke setiap sesi AI pengguna → jaga ringkas;
-  bila file membengkak, pecah jadi overlay, jangan biarkan panjang.
+- Instruction ini di-inject ke setiap sesi AI pengguna → jaga ringkas:
+  **target tiap core < 8.000 byte** (`wc -c`; llmy memotong instruksi proyek
+  di 8.000 byte, model kecil punya context terbatas; Desember 2026: `agentic/`
+  11,9 KB dan `buku/` 10,8 KB masih di atas target). Rincian prosedur
+  (cara pasang alat, format, langkah panjang) dipindah ke skill
+  `llm-y/skill` (`https://ll.my.id/skill/`) dan dirujuk namanya; aturan
+  yang mengikat tetap di instruction. Jangan menyalin isi skill ke sini.
+- `llms.txt` (daftar untuk agent) diperbarui tiap ada folder/overlay baru.
 
 ## Workflow (WAJIB tiap selesai perubahan)
-`git add -A` → `commit` (pesan deskriptif) → `push` ke `main` memakai
-**GHPAT** dari `/home/adb/awangga/.env`. Push langsung ke URL
-(`https://${GHPAT}@github.com/llm-y/instruction.git`) agar token tidak
-tersimpan di konfigurasi remote, dan **selalu mask token** di output
-(`| sed "s/${GHPAT}/***/g"`). Jangan pernah mencetak isi `.env`.
+`git add -A` -> `commit` (pesan deskriptif) -> `git push origin main`. Remote memakai SSH (`git@github-awangga:llm-y/instruction.git`):
+tidak ada token di URL, konfigurasi remote, atau keluaran. Jangan menyalin token ke perintah, dan jangan mencetak isi `.env`.
+Sesudah push, cek halaman yang berubah di `https://ll.my.id/instruction/` (Pages butuh 1-2 menit).

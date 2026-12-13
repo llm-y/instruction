@@ -13,18 +13,23 @@ Sumber template: `universitas.bukupedia.co.id/template`.
 ## T0. Prasyarat: instalasi LaTeX (WAJIB sebelum build)
 
 > **Cara pasang LaTeX mengikuti standar core** (`manuscript/README.md`
-> Bagian 7): **TinyTeX + `tlmgr`** (R atau installer native). Bagian ini
-> hanya menambah paket & alur yang spesifik template Bukupedia.
+> Bagian 7): **Tectonic** (tanpa admin, paket diunduh otomatis sesuai
+> kebutuhan; cara pasang: skill `latex-tectonic`). Bagian ini hanya
+> menambah alur yang spesifik template Bukupedia.
 
-1. **Paket yang dibutuhkan template Bukupedia** — pasang via
-   `tlmgr install <paket>` (menambah di atas TinyTeX minimal):
+1. **Paket yang dipakai template Bukupedia** (Tectonic mengunduhnya sendiri
+   saat kompilasi pertama; tidak perlu dipasang manual):
    ```
    inputenc fontenc mathptmx courier helvet amsmath babel geometry setspace
    titlesec graphicx hyperref booktabs array caption enumitem parskip fancyhdr
    tocloft tabularx longtable ragged2e biblatex bibtex logreq xstring
    ```
-2. **Kompilasi** lewat skrip `compile-latex.ps1` (menjalankan `pdflatex` →
-   `bibtex` → `pdflatex` ×2); berkas utama `bukped.tex` → keluaran `bukped.pdf`.
+2. **Kompilasi:** `tectonic bukped.tex` -> `bukped.pdf`. Template ini
+   dirancang untuk `pdflatex` (skrip penerbit `compile-latex.ps1`:
+   `pdflatex` -> `bibtex` -> `pdflatex` x2), sedangkan mesin Tectonic adalah
+   XeTeX: **uji kompilasi pertama dengan Tectonic dan periksa hasilnya
+   (huruf, tata letak, daftar pustaka)**. Bila gagal atau hasilnya berbeda,
+   pakai TinyTeX (`tlmgr install <paket di atas>`) dan skrip penerbit.
 3. **Editor & alat pendukung (opsional):** VS Code + ekstensi `vscode-pdf`,
    serta Git/GitHub untuk kontrol versi.
 
@@ -33,7 +38,7 @@ Sumber template: `universitas.bukupedia.co.id/template`.
 1. **Ukuran buku 15,5 × 23 cm.** Margin atas/bawah 2 cm, kiri/kanan 1,5 cm.
    Sampul depan & belakang gambar berukuran 15,5 × 23 cm.
 2. **Jangan override** ukuran, margin, atau spacing dari kelas template —
-   sama seperti kaidah venue di `manuscript/README.md` Bagian 7 poin 8.
+   sama seperti kaidah venue di `manuscript/README.md` Bagian 7 poin 4.
 
 ## T2. Font & paragraf (WAJIB)
 
@@ -83,8 +88,8 @@ Sumber template: `universitas.bukupedia.co.id/template`.
 
 ## T6. Checklist template Bukupedia
 
-- [ ] LaTeX terpasang sebelum build (TinyTeX + paket template, atau distro
-      lain); `bukped.tex` terkompilasi jadi `bukped.pdf` tanpa error.
+- [ ] LaTeX terpasang sebelum build (Tectonic; TinyTeX bila template gagal
+      di Tectonic); `bukped.tex` terkompilasi jadi `bukped.pdf` tanpa error.
 - [ ] Ukuran 15,5 × 23 cm; margin 2 cm (atas/bawah) & 1,5 cm (kiri/kanan);
       kelas template tidak dioverride.
 - [ ] Font Carlito 11pt spasi tunggal; semua paragraf menjorok termasuk yang
