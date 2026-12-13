@@ -23,7 +23,7 @@ pengguna bila ambigu.
 
 Agent yang membaca skill: simpan core saja sebagai AGENTS.md/CLAUDE.md, overlay dipasang sebagai skill (manuscript-journal,
 manuscript-proposal, manuscript-report, manuscript-capstone, manuscript-revision, book-isbn, book-bukupedia, agentic-systems,
-agentic-slr): https://ll.my.id/skill/llms.txt
+agentic-slr): https://ll.my.id/skill/llms.txt. Di llmy: `llmy skill pasang <nama>` memasang overlay dan core sekaligus.
 
 ## Optional
 

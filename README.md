@@ -65,7 +65,16 @@ Pola URL mentah: `https://raw.githubusercontent.com/llm-y/instruction/main/{fold
 
 **4. Agent yang membaca skill (llmy, Claude Code, dsb.).** Instruction yang digabung (core + overlay) bisa lebih besar dari yang dibaca
 agent: llmy hanya membaca 8.000 byte pertama instruksi proyek, dan setiap token instruction ikut terkirim di setiap prompt. Simpan **core
-saja** sebagai file instruction, lalu pasang overlay sebagai [skill](https://ll.my.id/skill/) yang dibaca agent hanya saat dibutuhkan:
+saja** sebagai file instruction, lalu pasang overlay sebagai [skill](https://ll.my.id/skill/) yang dibaca agent hanya saat dibutuhkan.
+
+Di [llmy](https://ll.my.id) satu perintah mengerjakan keduanya (core ditulis ke `AGENTS.md` bila proyek belum punya; llmy juga menawarkan
+skill yang cocok dengan permintaan):
+
+```bash
+llmy skill pasang manuscript-journal scientific-references
+```
+
+Agent lain:
 
 ```bash
 curl -sL https://raw.githubusercontent.com/llm-y/instruction/main/manuscript/README.md > AGENTS.md
