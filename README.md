@@ -17,13 +17,13 @@ Bila pengguna hanya memberi tautan root ini tanpa memilih task — mis. *"sesuai
 
 | Ciri dokumen / pekerjaan pengguna | Ambil (core + overlay) | Skill terkait (opsional) |
 |---|---|---|
-| Artikel/naskah untuk **jurnal atau konferensi** (mis. `.tex`/`.docx` berstruktur IMRaD, ada abstrak & hasil) | `manuscript/README.md` + `manuscript/journal.md` | `scientific-references`, `scientific-figures`, `journal-<nama>`/`journal-style`, `latex-tectonic` |
-| **Proposal** penelitian / disertasi / tesis (bab 1–3, rencana, belum ada hasil) | `manuscript/README.md` + `manuscript/proposal.md` | `scientific-references`, `scientific-figures`, `latex-tectonic` |
-| **Laporan** penelitian / akhir hibah / laporan teknis | `manuscript/README.md` + `manuscript/laporan.md` | `scientific-references`, `scientific-figures`, `paired-experiments` |
-| **Capstone project** mahasiswa vokasi (proyek terapan integratif, ada mitra/requirement/uji terima, sering tim) | `manuscript/README.md` + `manuscript/capstone.md` | `scientific-figures`, `install-git`, `python-uv` |
-| Naskah **buku ber-ISBN** (bab-bab buku, buku ajar, monograf, novel, antologi) | `buku/README.md` (+ `manuscript/README.md` bila ilmiah, + overlay template penerbit bila ada) | `latex-tectonic`, `scientific-figures` |
-| **Naskah yang SUDAH direview** dan sedang direvisi (ada komentar reviewer, surat tanggapan, batas halaman, menuju camera-ready) | `revisi/README.md` + `manuscript/README.md` + overlay jenis naskahnya | `scientific-references`, `scientific-pdf` |
-| **Kode aplikasi/agen berbasis LLM** (pipeline screening, ekstraksi, review, sintesis) | `agentic/README.md` (+ `agentic/slr.md` bila pipeline SLR) | `paired-experiments`, `scientific-pdf`, `python-uv` |
+| Artikel/naskah untuk **jurnal atau konferensi** (mis. `.tex`/`.docx` berstruktur IMRaD, ada abstrak & hasil) | `manuscript/README.md` + `manuscript/journal.md` | `manuscript-journal`, `scientific-references`, `scientific-figures`, `journal-<nama>`/`journal-style`, `latex-tectonic` |
+| **Proposal** penelitian / disertasi / tesis (bab 1–3, rencana, belum ada hasil) | `manuscript/README.md` + `manuscript/proposal.md` | `manuscript-proposal`, `scientific-references`, `scientific-figures`, `latex-tectonic` |
+| **Laporan** penelitian / akhir hibah / laporan teknis | `manuscript/README.md` + `manuscript/laporan.md` | `manuscript-report`, `scientific-references`, `scientific-figures`, `paired-experiments` |
+| **Capstone project** mahasiswa vokasi (proyek terapan integratif, ada mitra/requirement/uji terima, sering tim) | `manuscript/README.md` + `manuscript/capstone.md` | `manuscript-capstone`, `scientific-figures`, `install-git`, `python-uv` |
+| Naskah **buku ber-ISBN** (bab-bab buku, buku ajar, monograf, novel, antologi) | `buku/README.md` (+ `manuscript/README.md` bila ilmiah, + overlay template penerbit bila ada) | `book-isbn`, `book-bukupedia`, `latex-tectonic`, `scientific-figures` |
+| **Naskah yang SUDAH direview** dan sedang direvisi (ada komentar reviewer, surat tanggapan, batas halaman, menuju camera-ready) | `revisi/README.md` + `manuscript/README.md` + overlay jenis naskahnya | `manuscript-revision`, `scientific-references`, `scientific-pdf` |
+| **Kode aplikasi/agen berbasis LLM** (pipeline screening, ekstraksi, review, sintesis) | `agentic/README.md` (+ `agentic/slr.md` bila pipeline SLR) | `agentic-systems`, `agentic-slr`, `paired-experiments`, `scientific-pdf`, `python-uv` |
 
 Kolom **skill** merujuk [Agent Skills llm-y](https://ll.my.id/skill/): prosedur rinci (cara pasang alat, format, langkah panjang) yang dibaca AI hanya saat dibutuhkan, di `https://ll.my.id/skill/skills/<nama>/SKILL.md`. Instruction memuat aturan yang selalu berlaku; skill memuat caranya. Daftar ringkas untuk agent: [`llms.txt`](llms.txt).
 
@@ -62,6 +62,18 @@ curl -sL \
 Pola URL mentah: `https://raw.githubusercontent.com/llm-y/instruction/main/{folder}/{file}` — ganti `{folder}/{file}` sesuai task Anda (mis. `buku/README.md`, `agentic/slr.md`).
 
 **3. Unduh semua sekaligus (ZIP).** <https://github.com/llm-y/instruction/archive/refs/heads/main.zip>
+
+**4. Agent yang membaca skill (llmy, Claude Code, dsb.).** Instruction yang digabung (core + overlay) bisa lebih besar dari yang dibaca
+agent: llmy hanya membaca 8.000 byte pertama instruksi proyek, dan setiap token instruction ikut terkirim di setiap prompt. Simpan **core
+saja** sebagai file instruction, lalu pasang overlay sebagai [skill](https://ll.my.id/skill/) yang dibaca agent hanya saat dibutuhkan:
+
+```bash
+curl -sL https://raw.githubusercontent.com/llm-y/instruction/main/manuscript/README.md > AGENTS.md
+curl -fsSL https://ll.my.id/skill/pasang.sh | SKILL_DIR=.agents/skills sh -s manuscript-journal scientific-references
+```
+
+Nama skill tiap overlay ada di kolom "Skill terkait" tabel rute (yang pertama). Isi skill itu dibangkitkan dari file di repo ini, jadi
+sama persis dengan versi tautan/`curl`.
 
 ## Konsep Umum: File *Instruction* untuk AI
 

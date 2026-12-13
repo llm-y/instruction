@@ -72,6 +72,9 @@ halaman indeks direktori itu (dibuka seperti `index.html`), jadi jaga agar
   `llm-y/skill` (`https://ll.my.id/skill/`) dan dirujuk namanya; aturan
   yang mengikat tetap di instruction. Jangan menyalin isi skill ke sini.
 - `llms.txt` (daftar untuk agent) diperbarui tiap ada folder/overlay baru.
+- **Setiap file di repo ini juga tersedia sebagai skill** (`manuscript-*`, `book-*`, `agentic-*` di `llm-y/skill`), dibangkitkan oleh
+  `skill/scripts/dari-instruction.py`. Sesudah push perubahan di sini: `cd ../skill && python3 scripts/dari-instruction.py &&
+  python3 scripts/bangun.py`, commit, push. Folder/overlay baru: tambahkan petanya (nama skill + description Inggris) di skrip itu.
 
 ## Workflow (WAJIB tiap selesai perubahan)
 `git add -A` -> `commit` (pesan deskriptif) -> `git push origin main`. Remote memakai SSH (`git@github-awangga:llm-y/instruction.git`):

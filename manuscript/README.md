@@ -3,12 +3,15 @@
 Aturan **universal** untuk AI yang menulis, mengedit, atau memeriksa naskah akademik: artikel, laporan, proposal, tesis, disertasi.
 Gabungkan dengan SATU overlay, lalu simpan sebagai file instruction AI Anda (`CLAUDE.md`, `AGENTS.md`, dst.; lihat [README root](../README.md)).
 
-| Jenis naskah | Overlay |
-|---|---|
-| Artikel jurnal / konferensi | [`journal.md`](journal.md) |
-| Proposal / tesis / disertasi | [`proposal.md`](proposal.md) |
-| Laporan penelitian / teknis | [`laporan.md`](laporan.md) |
-| Capstone vokasi | [`capstone.md`](capstone.md) |
+| Jenis naskah | Overlay | Sebagai skill |
+|---|---|---|
+| Artikel jurnal / konferensi | [`journal.md`](journal.md) | `manuscript-journal` |
+| Proposal / tesis / disertasi | [`proposal.md`](proposal.md) | `manuscript-proposal` |
+| Laporan penelitian / teknis | [`laporan.md`](laporan.md) | `manuscript-report` |
+| Capstone vokasi | [`capstone.md`](capstone.md) | `manuscript-capstone` |
+
+**Agent yang membaca skill** (llmy, Claude Code): simpan file ini saja sebagai `AGENTS.md`/`CLAUDE.md`, lalu pasang overlay sebagai skill
+(`curl -fsSL https://ll.my.id/skill/pasang.sh | SKILL_DIR=.agents/skills sh -s manuscript-journal`); agent membukanya saat dibutuhkan.
 
 > **Diakses via web?** Ini **core**: ambil juga SATU overlay di atas (tanya bila ragu). Mentah:
 > `https://raw.githubusercontent.com/llm-y/instruction/main/manuscript/<file>`. **Rincian prosedur** ada di skill
